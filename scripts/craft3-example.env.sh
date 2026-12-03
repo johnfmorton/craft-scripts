@@ -108,6 +108,10 @@ REMOTE_DB_USING_SSH="yes"
 REMOTE_ROOT_PATH="REPLACE_ME"
 REMOTE_ASSETS_PATH=${REMOTE_ROOT_PATH}"REPLACE_ME"
 
+# Optional: remote path to the Craft files directory (the one holding LOCAL_CRAFT_FILE_DIRS),
+# with a trailing /. Leave commented out to use REMOTE_ROOT_PATH + GLOBAL_CRAFT_PATH + "storage/"
+#REMOTE_CRAFT_FILES_PATH="REPLACE_ME"
+
 # Remote database constants; default port for mysql is 3306, default port for postgres is 5432
 REMOTE_DB_NAME="REPLACE_ME"
 REMOTE_DB_PASSWORD="REPLACE_ME"

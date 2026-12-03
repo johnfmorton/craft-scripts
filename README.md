@@ -244,6 +244,8 @@ If the remote site lives on the same server as the local one (for example, a sta
 
 `REMOTE_ASSETS_PATH` is the relative path to the remote assets directories, with a trailing `/` after it.
 
+`REMOTE_CRAFT_FILES_PATH` (optional) is the absolute path to the remote directory that holds the `LOCAL_CRAFT_FILE_DIRS` (such as `rebrand`), with a trailing `/` after it. Leave it unset to use `REMOTE_ROOT_PATH` + `GLOBAL_CRAFT_PATH` + `storage/`. `LOCAL_CRAFT_FILES_PATH` can be overridden the same way.
+
 `REMOTE_DB_NAME` is the name of the remote mysql Craft CMS database
 
 `REMOTE_DB_PASSWORD` is the password for the remote mysql Craft CMS database

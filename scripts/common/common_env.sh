@@ -11,9 +11,10 @@
 # @since     1.1.0
 # @license   MIT
 
-# Craft paths; ; paths should always have a trailing /
-LOCAL_CRAFT_FILES_PATH=${LOCAL_ROOT_PATH}"${GLOBAL_CRAFT_PATH}storage/"
-REMOTE_CRAFT_FILES_PATH=${REMOTE_ROOT_PATH}"${GLOBAL_CRAFT_PATH}storage/"
+# Craft paths; paths should always have a trailing /
+# Either can be set in .env.sh to override the default of <root>/<craft path>/storage/
+LOCAL_CRAFT_FILES_PATH=${LOCAL_CRAFT_FILES_PATH:-${LOCAL_ROOT_PATH}"${GLOBAL_CRAFT_PATH}storage/"}
+REMOTE_CRAFT_FILES_PATH=${REMOTE_CRAFT_FILES_PATH:-${REMOTE_ROOT_PATH}"${GLOBAL_CRAFT_PATH}storage/"}
 
 # Commands to output database dumps, using gunzip -c instead of zcat for MacOS X compatibility
 DB_ZCAT_CMD="gunzip -c"
