@@ -234,6 +234,8 @@ All settings that are prefaced with `REMOTE_` refer to the remote environment wh
 
 `REMOTE_SSH_LOGIN` is your ssh login to the remote server, e.g.: `user@domain.com`
 
+If the remote site lives on the same server as the local one (for example, a staging site pulling assets from production), set `REMOTE_SSH_LOGIN=""` and `pull_assets.sh` will copy the files directly from disk instead of over ssh.
+
 `REMOTE_SSH_PORT` is the port to use for ssh on the remote server. This is normally `22`
 
 `REMOTE_DB_USING_SSH` determines whether the database connection needs to be done over `ssh`, or the database should be directly connected to (such as for Heroku or Amazon RDS services). This is normally `yes`

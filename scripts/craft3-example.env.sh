@@ -96,6 +96,8 @@ LOCAL_BACKUPS_PATH="REPLACE_ME"
 # -- REMOTE settings --
 
 # Remote ssh credentials, user@domain.com and Remote SSH Port
+# For pull_assets.sh, leave REMOTE_SSH_LOGIN empty ("") when the remote site is on
+# this same server (e.g. staging pulling from production) to copy files without ssh
 REMOTE_SSH_LOGIN="REPLACE_ME"
 REMOTE_SSH_PORT="22"
 

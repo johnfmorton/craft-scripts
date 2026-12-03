@@ -33,11 +33,29 @@ done
 echo "Ensuring asset directory exists at '${LOCAL_ASSETS_PATH}'"
 mkdir -p "${LOCAL_ASSETS_PATH}"
 
+# rsync from the remote; if REMOTE_SSH_LOGIN is empty, the "remote" is on this
+# same server (e.g. staging pulling from production), so copy locally without ssh
+pull_dir() {
+    local SRC="$1"
+    local DEST="$2"
+    if [[ -z "${REMOTE_SSH_LOGIN}" ]] ; then
+        rsync -F -L -a --delete-after --progress "${SRC}" "${DEST}"
+    else
+        rsync -F -L -a -z -e "ssh -p ${REMOTE_SSH_PORT}" --delete-after --progress "${REMOTE_SSH_LOGIN}:${SRC}" "${DEST}"
+    fi
+}
+
+FAILED=0
+
 # Pull down the asset dir files via rsync
 for DIR in "${LOCAL_ASSETS_DIRS[@]}"
 do
-    rsync -F -L -a -z -e "ssh -p ${REMOTE_SSH_PORT}" --delete-after --progress "${REMOTE_SSH_LOGIN}:${REMOTE_ASSETS_PATH}${DIR}" "${LOCAL_ASSETS_PATH}"
-    echo "*** Synced assets from ${REMOTE_ASSETS_PATH}${DIR}"
+    if pull_dir "${REMOTE_ASSETS_PATH}${DIR}" "${LOCAL_ASSETS_PATH}" ; then
+        echo "*** Synced assets from ${REMOTE_ASSETS_PATH}${DIR}"
+    else
+        echo "*** FAILED to sync assets from ${REMOTE_ASSETS_PATH}${DIR}"
+        FAILED=1
+    fi
 done
 
 # Make sure the Craft files directory exists
@@ -47,9 +65,12 @@ mkdir -p "${LOCAL_CRAFT_FILES_PATH}"
 # Pull down the Craft-specific dir files via rsync
 for DIR in "${LOCAL_CRAFT_FILE_DIRS[@]}"
 do
-    rsync -F -L -a -z -e "ssh -p ${REMOTE_SSH_PORT}" --delete-after --progress "${REMOTE_SSH_LOGIN}:${REMOTE_CRAFT_FILES_PATH}${DIR}" "${LOCAL_CRAFT_FILES_PATH}"
-    echo "*** Synced assets from ${REMOTE_CRAFT_FILES_PATH}${DIR}"
+    if pull_dir "${REMOTE_CRAFT_FILES_PATH}${DIR}" "${LOCAL_CRAFT_FILES_PATH}" ; then
+        echo "*** Synced assets from ${REMOTE_CRAFT_FILES_PATH}${DIR}"
+    else
+        echo "*** FAILED to sync assets from ${REMOTE_CRAFT_FILES_PATH}${DIR}"
+        FAILED=1
+    fi
 done
 
-# Normal exit
-exit 0
+exit ${FAILED}
